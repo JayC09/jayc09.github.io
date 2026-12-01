@@ -163,3 +163,47 @@
  .portrait-hero .hero-sun-action:is(:hover,:focus-visible,:active){background:var(--hero-orange);color:var(--hero-orange-ink)}
  .pill-action:is(:hover,:focus-visible,:active){background:var(--hero-orange);color:var(--hero-orange-ink)}
 }
+/* Product teardowns: Groww brand, screenshots, problem cards and concept mockup */
+.brand-groww{--color-accent:#08745a;--accent:var(--color-accent);--brand-bright:#00b386;--brand-secondary:#5367ff;--brand-tint:#f1f9f6;--brand-rule:#bfe3d6}
+.teardown-kicker{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-xl)}
+.teardown-kicker span{font-size:var(--text-sm);border:1px solid var(--brand-rule,var(--color-rule));border-radius:var(--radius-pill);padding:var(--space-2xs) var(--space-sm);color:var(--color-accent)}
+.study-hero .teardown-kicker+h1{margin-top:var(--space-lg)}
+.screen-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-lg);margin-block:var(--space-xl)}
+.screen-shot{margin:0}
+.screen-shot img,.evidence-shot img{display:block;width:100%;height:auto;background:#0b0b0b}
+.screen-shot img{border-radius:22px;border:6px solid #1a1c1b}
+.screen-shot figcaption{font-size:var(--text-sm);color:var(--color-muted);line-height:1.55;margin-top:var(--space-sm)}
+.screen-shot figcaption strong{color:var(--color-ink);font-weight:600}
+.evidence-shot{margin:var(--space-lg) 0;max-width:440px}
+.evidence-shot img{border-radius:12px}
+.evidence-shot figcaption{font-size:var(--text-sm);color:var(--color-muted);margin-top:var(--space-sm)}
+.problem-grid{display:grid;gap:var(--space-2xl);margin-top:var(--space-xl)}
+.problem-card{border-top:1px solid var(--color-rule);padding-top:var(--space-lg)}
+.problem-card .problem-id{font-size:var(--text-sm);color:var(--color-accent);font-weight:600}
+.study-section .problem-card h3{margin-block:var(--space-sm) var(--space-md)}
+.insight-panel{border-block:1px solid var(--color-rule);padding-block:var(--space-xl);margin-block:var(--space-xl)}
+.insight-panel strong{display:block;font-size:var(--text-title);font-weight:400;color:var(--color-accent);margin-block:var(--space-sm) var(--space-md)}
+.concept-compare{background:var(--color-logo-paper);border:1px solid var(--brand-rule,var(--color-rule));border-radius:16px;padding:var(--space-lg);max-width:640px}
+.concept-banner{display:grid;gap:var(--space-2xs);background:var(--brand-tint);border:1px solid var(--brand-rule);border-radius:10px;padding:var(--space-md)}
+.concept-banner span{font-size:var(--text-sm);color:var(--color-ink-2)}
+.concept-banner .concept-link{font-size:var(--text-sm)}
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--space-md)}
+.concept-cell{padding:var(--space-sm);font-size:var(--text-sm);border-bottom:1px solid var(--color-paper-2)}
+.concept-cell+.concept-cell{border-left:1px solid var(--color-paper-2)}
+.concept-cell em{color:var(--color-muted);font-style:normal}
+.concept-head{display:grid;gap:var(--space-2xs);border-bottom:0}
+.concept-head strong{font-weight:600;font-size:var(--text-md)}
+.concept-chip{justify-self:start;font-size:.75rem;border:1px solid var(--brand-rule);border-radius:var(--radius-pill);padding:1px var(--space-xs);color:var(--color-accent)}
+.concept-row-label{grid-column:1/-1;background:var(--color-paper);padding:var(--space-xs) var(--space-sm);font-size:var(--text-sm);font-weight:600;display:flex;align-items:center;gap:var(--space-xs)}
+.concept-new{font-size:.7rem;font-weight:600;background:var(--color-accent);color:var(--color-accent-ink);border-radius:var(--radius-pill);padding:0 var(--space-xs)}
+.concept-actions{display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:center;margin-top:var(--space-lg)}
+.concept-button{background:var(--color-accent);color:#fff;border-radius:8px;padding:var(--space-xs) var(--space-md);font-size:var(--text-sm);font-weight:600}
+.concept-link{color:var(--color-accent);text-decoration:underline;text-underline-offset:.25em;font-size:var(--text-sm)}
+.teardown-card .case-study-link{grid-column:1}
+@media(max-width:960px){.screen-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .screen-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--space-sm)}
+ .screen-shot{scroll-snap-align:start}
+ .concept-compare{padding:var(--space-md)}
+ .concept-cell{padding:var(--space-xs)}
+}

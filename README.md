@@ -7,8 +7,9 @@ Repository: https://github.com/JayC09/jayc09.github.io
 
 ## Pages and assets
 
-- `index.html`: Micro Slats hero, compact Myntra/Oracle work experience, Groww study in progress, About, skills and contact.
+- `index.html`: Micro Slats hero, compact Myntra/Oracle work experience, Product teardowns (Groww first), About, skills and contact.
 - `projects/myntra.html`, `projects/oracle.html`: detailed case studies with native anchor navigation.
+- `projects/groww.html`: product teardown 01 (Groww mutual fund comparison). Screenshots live in `assets/groww/` as resized WebP; bank details are blurred. New teardowns reuse this page and add a card to the Product teardowns section (`#teardowns`) on the home page.
 - `resume.html`: compact PM-focused web resume, designed to fit a desktop screen at normal zoom. Smaller screens and enlarged text reflow naturally, keeping everything readable.
 - `assets/JayChaudhary_PM_Resume.pdf`: the exact one-page PDF supplied by the owner. “Download resume” downloads this file directly, without invoking browser printing or generating a web-page PDF.
 - `resume.css`: dense two-column resume layout and mobile reflow.
@@ -26,7 +27,7 @@ Repository: https://github.com/JayC09/jayc09.github.io
 
 Edit the static sections directly in HTML; relative resource paths work on GitHub Pages. Edit About in the React/data source and run `npm run build`, which updates its pre-rendered HTML and compiled assets. Navigation, native accordion disclosures and download links work without JavaScript. Use `npm run preview` or `npm run dev` for the React preview.
 
-Keep professional claims grounded in owner-supplied facts. Resume experience and metrics also draw from the supplied PDF. Groww research is ongoing; do not describe planned interviews as completed. Contact details and public publication are authorized by the owner.
+Keep professional claims grounded in owner-supplied facts. Resume experience and metrics also draw from the supplied PDF. Do not describe user research or interviews for the Groww teardown, completed or planned, unless the owner supplies results. Contact details and public publication are authorized by the owner.
 
 Update the web resume in `resume.html`. To replace the downloadable resume, upload the new approved PDF at the same asset path. Keep the native `download` attribute and the “Download resume” label. The website does not modify or regenerate the PDF.
 

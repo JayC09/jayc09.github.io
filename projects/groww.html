@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f4">
+<title>Groww, Making Mutual Fund Comparison Meaningful, Jay Chaudhary</title>
+<meta name="description" content="A product teardown of Groww's mutual fund journey, and a proposal for context-aware comparison when funds come from different asset classes.">
+<meta property="og:title" content="Groww — Making Mutual Fund Comparison Meaningful">
+<meta property="og:description" content="A product teardown of Groww's mutual fund journey, and a proposal for context-aware comparison when funds come from different asset classes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jayc09.github.io/projects/groww.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://jayc09.github.io/projects/groww.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=motion-3">
+<link href="../assets/vendor/lenis-1.3.27.css" rel="stylesheet">
+<link rel="stylesheet" href="../motion.css?v=scroll-1">
+<script src="../script.js?v=compact-1" defer></script>
+<script src="../assets/vendor/gsap-3.15.1.min.js" defer></script>
+<script defer src="../assets/vendor/lenis-1.3.27.min.js"></script>
+<script defer src="../scroll.js?v=scroll-1"></script>
+<script src="../motion.js?v=accordion-1" defer></script>
+<link rel="stylesheet" href="../refinements.css?v=teardown-1">
+</head>
+<body class="study-page brand-groww">
+<a class="skip-link" href="#main">Skip to teardown</a>
+<header class="site-header"><div class="container header-inner"><a class="wordmark" href="../index.html#home" aria-label="Jay Chaudhary, home">Jay Chaudhary</a><nav aria-label="Main navigation"><a href="../index.html#work">Experience</a><a href="../index.html#about">About</a><a href="../resume.html">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main id="main">
+<div class="container">
+<section class="study-hero" aria-labelledby="study-title">
+<a class="back-link" href="../index.html#teardowns">Back to product teardowns</a>
+<p class="teardown-kicker"><span>Product teardown 01</span><span>Groww</span><span>Fintech</span></p>
+<h1 id="study-title">Groww, Making Mutual Fund Comparison Meaningful</h1>
+<p class="label">Groww / mutual funds / discovery → compare → SIP → AutoPay / November 2026</p>
+<p class="study-deck">Groww lets you compare any two mutual funds in a couple of taps. That ease has a blind spot: a silver fund and a mid-cap equity fund appear side by side, with the same risk label and returns in the same table, as if they answer the same question. I walked the journey from Explore to AutoPay, found where comparison turns into false confidence, and propose a context-aware comparison that explains the difference without telling anyone what to buy.</p>
+<div class="study-impact">
+<div><span class="label">Core question</span><strong>Numbers or trade-offs?</strong><p>Does Compare help a new investor understand trade-offs, or only line up numbers?</p></div>
+<div><span class="label">Journey covered</span><strong>5 steps</strong><p>Explore, fund page, Compare, SIP setup and UPI AutoPay</p></div>
+<div><span class="label">Recommendation</span><strong>Context-aware compare</strong><p>Explain what drives each fund when they come from different asset classes</p></div>
+</div>
+</section>
+<div class="study-layout">
+<aside class="study-toc"><nav aria-label="Teardown sections"><p class="label">In this teardown</p><a href="#context">User &amp; job to be done</a><a href="#journey">Current journey</a><a href="#strengths">What works</a><a href="#problems">Where comparison breaks</a><a href="#insight">Why it happens</a><a href="#solution">Recommendation</a><a href="#priorities">Prioritisation</a><a href="#metrics">Measuring success</a><a href="#tradeoffs">Risks &amp; trade-offs</a><a href="#reflection">Takeaways</a></nav></aside>
+<div class="study-body">
+
+<section class="study-section" id="context">
+<h2>User &amp; job to be done</h2>
+<p class="section-deck">The decision behind the transaction.</p>
+<p>Groww's mutual fund flow is built for people who invest on their own, without an advisor. The user this teardown focuses on is the self-directed beginner: early in their career, starting a modest monthly SIP, and choosing funds mostly from what the app shows them.</p>
+<div class="study-cards">
+<article><h3>Who</h3><p>Self-directed beginner, roughly 21–30, investing ₹1,000–₹5,000 a month through SIPs.</p></article>
+<article><h3>Job to be done</h3><p>“Help me judge whether a fund fits my goal and how much loss I can live with, without guessing from returns.”</p></article>
+<article><h3>What they see first</h3><p>Fund categories and multi-year returns. Return percentages are the loudest number on every card.</p></article>
+</div>
+<div class="table-wrap"><table><caption>Why getting comparison right matters to both sides</caption><thead><tr><th>For the user</th><th>For Groww</th></tr></thead><tbody><tr><td>Understand trade-offs before committing money every month.</td><td>Investors who understand what they hold are more likely to keep their SIPs running through a downturn.</td></tr><tr><td>Avoid choosing a fund for the wrong reason, then exiting at a loss.</td><td>Trust in the platform's information, which matters when Groww also runs its own fund house.</td></tr></tbody></table></div>
+</section>
+
+<section class="study-section" id="journey">
+<h2>Current journey</h2>
+<p class="section-deck">One journey. Two kinds of decisions.</p>
+<p>The flow moves from browsing to a recurring payment mandate in five steps. The first three are about <em>choosing</em> a fund; the last two are about <em>configuring</em> the investment. The comparison step is where information turns into a choice, so it is the focus of this teardown.</p>
+<figure class="study-figure" data-workflow><div class="figure-heading"><span class="label">Groww mutual fund journey</span><span class="figure-label">As observed in the app</span></div><ol class="flow"><li><strong>Discover</strong><span>Explore tab, Popular Funds</span></li><li><strong>Evaluate</strong><span>Fund page: returns, risk, rating</span></li><li><strong>Compare</strong><span>Side-by-side table</span></li><li><strong>Set SIP</strong><span>Amount and date</span></li><li><strong>AutoPay</strong><span>UPI mandate approval</span></li></ol><figcaption>The comparison step is the primary lens: the moment comparing information becomes choosing an investment.</figcaption></figure>
+<div class="screen-row" role="list">
+<figure class="screen-shot" role="listitem"><img src="../assets/groww/explore.webp" alt="Groww Explore tab: a Start a SIP banner above Popular Funds, listing Kotak Silver ETF FoF at +35.76% and Invesco India Mid Cap at +22.88% over 3 years, side by side." width="720" height="1466" loading="lazy" decoding="async"><figcaption><strong>01 Discover.</strong> Popular Funds puts a silver fund and a mid-cap fund next to each other, ranked by one number: 3-year return.</figcaption></figure>
+<figure class="screen-shot" role="listitem"><img src="../assets/groww/fund-page.webp" alt="Invesco India Mid Cap Fund page: Very High Risk, Equity, Mid Cap, 22.88% 3-year annualised, a return chart, 5-star rating and Start SIP button." width="720" height="1466" loading="lazy" decoding="async"><figcaption><strong>02 Evaluate.</strong> The fund page leads with the return figure; risk appears as a single label.</figcaption></figure>
+<figure class="screen-shot" role="listitem"><img src="../assets/groww/compare.webp" alt="Groww Compare Funds screen comparing Kotak Silver ETF FoF (Commodities, Silver) with Invesco India Mid Cap Fund (Equity, Mid Cap), with an overlaid performance chart." width="720" height="1466" loading="lazy" decoding="async"><figcaption><strong>03 Compare.</strong> Commodities and Equity tags are shown, but the table below treats both funds identically.</figcaption></figure>
+<figure class="screen-shot" role="listitem"><img src="../assets/groww/sip-autopay.webp" alt="SIP setup for Kotak Silver ETF FoF: ₹2,000 monthly on the 13th, with an Automate SIP with AutoPay summary and Approve AutoPay button. Bank details are blurred." width="720" height="1466" loading="lazy" decoding="async"><figcaption><strong>04–05 SIP &amp; AutoPay.</strong> Clear and quick: amount, date and mandate terms on one sheet.</figcaption></figure>
+</div>
+</section>
+
+<section class="study-section" id="strengths">
+<h2>What works</h2>
+<p class="section-deck">Groww gets the fundamentals right.</p>
+<p>The opportunity is not a shortage of data. Groww already gives investors meaningful detail, and the path from interest to a running SIP is short.</p>
+<div class="study-cards">
+<article><h3>Accessible entry points</h3><p>Fund collections are easy to find, Start SIP is prominent, and both funds I sampled start at ₹100 a month.</p></article>
+<article><h3>Details on demand</h3><p>Holdings, return periods, expense ratio, exit load and scheme objectives are all a tap away, without crowding the first screen.</p></article>
+<article><h3>Clear SIP setup</h3><p>Amount shortcuts, a date picker and a one-sheet AutoPay summary make the payment terms easy to read before approving.</p></article>
+</div>
+<figure class="evidence-shot"><img src="../assets/groww/cost-disclosure.webp" alt="Expense ratio, exit load and tax section: expense ratio 0.49% exclusive of GST, 1% exit load on redemptions above 10% within one year, stamp duty 0.005%." width="720" height="526" loading="lazy" decoding="async"><figcaption>Cost disclosures are written in plain language, including exit-load conditions.</figcaption></figure>
+</section>
+
+<section class="study-section" id="problems">
+<h2>Where comparison breaks</h2>
+<p class="section-deck">Same table, different questions.</p>
+<p>I compared Kotak Silver ETF FoF with Invesco India Mid Cap Fund, the same pair Groww shows together on Explore. Three problems appear, and each one nudges a beginner toward reading the numbers as directly comparable.</p>
+
+<div class="problem-grid">
+<article class="problem-card">
+<p class="problem-id">P1 / Risk equivalence</p>
+<h3>“Very High” and “Very High” look identical.</h3>
+<figure class="evidence-shot"><img src="../assets/groww/compare-risk-rating.webp" alt="Compare table: Risk is Very High for both funds; Rating shows a dash for the silver fund and 5 for the mid-cap fund." width="720" height="436" loading="lazy" decoding="async"></figure>
+<p>Both funds carry SEBI's Very High riskometer label. The label measures <em>how much</em> a fund can swing, not <em>why</em>. Silver moves with global metal prices and the rupee; a mid-cap fund moves with company earnings and valuations. In the same table, the matching labels suggest the funds carry the same kind of risk.</p>
+<p>The Rating row adds to it: the silver fund shows a bare “–” next to the mid-cap's 5. The silver fund simply has no rating, but a dash beside a 5 reads as “worse”.</p>
+</article>
+<article class="problem-card">
+<p class="problem-id">P2 / Performance context</p>
+<h3>Returns from different worlds, in one column.</h3>
+<figure class="evidence-shot"><img src="../assets/groww/compare-returns.webp" alt="Compare returns rows: 1Y 26.0% vs 4.7%, 3Y 35.8% vs 22.9%, 5Y dash vs 18.0%." width="720" height="570" loading="lazy" decoding="async"></figure>
+<p>1Y: 26.0% vs 4.7%. 3Y: 35.8% vs 22.9%. 5Y: “--” vs 18.0%. A silver rally makes the commodity fund win every visible row, while its missing 5-year figure, from a shorter track record, is easy to overlook. Nothing on the screen says that a one-year commodity return and a one-year equity return are driven by different forces.</p>
+</article>
+<article class="problem-card">
+<p class="problem-id">P3 / Trust in summaries</p>
+<h3>Auto-generated cons that contradict the table.</h3>
+<figure class="evidence-shot"><img src="../assets/groww/compare-cons.webp" alt="Compare Cons row: the silver fund shows 'Consistently lower annualised returns than category average for the past 1Y and 3Y'; the mid-cap shows '1.5Y annualised returns lower than category average by 3.52%'." width="720" height="460" loading="lazy" decoding="async"></figure>
+<p>The silver fund, which leads every return row above, is labelled “consistently lower than category average”. Both statements can be true, because the cons compare each fund with <em>its own</em> category, but the screen switches frames without saying so.</p>
+<p>The mid-cap's con reads “1.5Y annualised returns…”. The list number “1.” appears to run into “5Y”, so a 5-year figure reads as an odd 1.5-year one: a small formatting bug in a place where users look for reasons to trust the summary.</p>
+</article>
+</div>
+</section>
+
+<section class="study-section" id="insight">
+<h2>Why it happens</h2>
+<p class="section-deck">Compare is one table for every pair of funds.</p>
+<p>Groww's compare is a generic table: the same rows (NAV, returns, risk, rating, pros and cons) whatever you put into it. That is the right design for funds in the same category, which is the most common comparison. Cross-asset comparisons are treated the same way, and the first step of the journey invites them: Popular Funds ranks a silver fund and a mid-cap fund together by 3-year return.</p>
+<div class="insight-panel"><span class="label">Key insight</span><strong>Same SEBI risk category ≠ same risk drivers.</strong><p>The comparison problem starts on Explore, not on Compare. By the time the user opens the table, the frame “higher return = better fund” is already set.</p></div>
+<p>There is also a reason Groww cannot simply say which fund is better. As a distributor, and as the owner of its own fund house, any wording that ranks funds or nudges toward one would read as advice. So the fix has to <em>explain</em>, not <em>judge</em>.</p>
+</section>
+
+<section class="study-section" id="solution">
+<h2>Recommendation</h2>
+<p class="section-deck">Context-aware comparison: explain the difference, don't block it.</p>
+<p>Comparing silver with mid-cap is a legitimate question for anyone deciding how to split their money. The problem is not the comparison but the yardstick. So instead of a “these funds are not comparable” warning, Compare should adapt to how different the funds are.</p>
+<div class="table-wrap"><table><caption>Compare adapts to how different the funds are</caption><thead><tr><th>Funds being compared</th><th>What Compare shows</th><th>Example</th></tr></thead><tbody><tr><th scope="row">Same category</th><td>Today's table, unchanged.</td><td>Two mid-cap funds</td></tr><tr><th scope="row">Same asset class, different category</th><td>A small context tag above the table: “Different market-cap segments: risk behaves differently.”</td><td>Large cap vs small cap</td></tr><tr><th scope="row">Different asset class</th><td>A “What drives returns” row at the top, returns over matching periods, and a “Compare with similar funds” shortcut.</td><td>Silver FoF vs mid cap</td></tr></tbody></table></div>
+
+<figure class="study-figure"><div class="figure-heading"><span class="label">Concept / cross-asset compare</span><span class="figure-label">My mockup, not a Groww screen</span></div>
+<div class="concept-compare" aria-label="Concept mockup of a context-aware comparison">
+<div class="concept-banner"><strong>These funds are built for different jobs.</strong><span>Silver follows metal prices; mid-cap follows company earnings. Their returns rise and fall for different reasons.</span><span class="concept-link">Why this matters</span></div>
+<div class="concept-grid">
+<div class="concept-cell concept-head"><span class="concept-chip">Commodity · Silver</span><strong>Kotak Silver ETF FoF</strong></div>
+<div class="concept-cell concept-head"><span class="concept-chip">Equity · Mid cap</span><strong>Invesco India Mid Cap</strong></div>
+<div class="concept-row-label">What drives returns <span class="concept-new">New</span></div>
+<div class="concept-cell">Global silver prices and the rupee–dollar rate</div>
+<div class="concept-cell">Earnings and valuations of mid-sized Indian companies</div>
+<div class="concept-row-label">Risk level</div>
+<div class="concept-cell">Very High · <em>price swings in one metal</em></div>
+<div class="concept-cell">Very High · <em>swings in smaller companies</em></div>
+<div class="concept-row-label">Returns, matching period <span class="concept-new">New</span></div>
+<div class="concept-cell">3Y: 35.8%</div>
+<div class="concept-cell">3Y: 22.9%</div>
+<div class="concept-row-label">Rating</div>
+<div class="concept-cell">Not rated <em>(no rating for this fund type)</em></div>
+<div class="concept-cell">5</div>
+</div>
+<div class="concept-actions"><span class="concept-button">Compare with similar funds</span><span class="concept-link">Continue comparing</span></div>
+</div>
+<figcaption>Original concept mockup. Figures are those Groww displayed in November 2026. The banner is dismissible and never blocks the comparison.</figcaption></figure>
+
+<h3>Design principles</h3>
+<ul>
+<li><strong>Explain, don't judge.</strong> No ranking, no “better” fund, no predictions; only what each fund is exposed to.</li>
+<li><strong>Put context where the misleading number is.</strong> A row inside the table, not a disclaimer at the bottom.</li>
+<li><strong>Never block.</strong> The banner can be dismissed and the full table stays available.</li>
+<li><strong>Keep users moving.</strong> “Compare with similar funds” gives a useful next step instead of a dead end.</li>
+</ul>
+
+<h3>Alternatives considered</h3>
+<div class="table-wrap"><table><caption>Options and why the recommendation wins</caption><thead><tr><th>Option</th><th>Upside</th><th>Why not (or not alone)</th></tr></thead><tbody><tr><th scope="row">Block cross-asset compare</th><td>Removes the confusion entirely.</td><td>Comparing across asset classes is a real allocation decision; blocking it removes a useful tool.</td></tr><tr><th scope="row">Generic warning banner</th><td>Cheap to ship.</td><td>Investors already scroll past “subject to market risks”; another warning teaches nothing.</td></tr><tr><th scope="row">Articles in a Learn section</th><td>Deep explanations.</td><td>Sits outside the moment of decision; good as a link, not as the fix.</td></tr><tr><th scope="row"><strong>Context-aware compare</strong></th><td>Explains at the moment of choice; keeps the flow.</td><td>Needs a mapping of SEBI categories to plain-language return drivers, which Groww's category data already supports.</td></tr></tbody></table></div>
+
+<h3>Smaller fixes alongside</h3>
+<ul>
+<li>Replace the bare “–” rating with “Not rated” and one line on why.</li>
+<li>Show returns only for periods both funds have, and label shorter track records (“launched 2 years ago”).</li>
+<li>Say which category each pro or con is measured against (“vs. silver FoF category average”).</li>
+<li>Fix the numbering so “1. 5Y annualised returns” does not read as “1.5Y”.</li>
+<li>On Explore, label mixed collections so return rankings across asset classes are not the first frame a beginner sees.</li>
+</ul>
+</section>
+
+<section class="study-section" id="priorities">
+<h2>Prioritisation</h2>
+<p class="section-deck">Start where the confusion is created.</p>
+<div class="table-wrap"><table><caption>What to build first</caption><thead><tr><th>Priority</th><th>Change</th><th>Impact</th><th>Effort</th></tr></thead><tbody><tr><th scope="row">01</th><td>“What drives returns” row and banner for cross-asset compares</td><td>High: fixes the core misreading at the decision point</td><td>Low–medium: one new row, mapping from existing categories</td></tr><tr><th scope="row">02</th><td>Matching return periods and “Not rated” wording</td><td>High: stops unlike numbers sitting side by side</td><td>Low: display logic only</td></tr><tr><th scope="row">03</th><td>Category labels on pros and cons, numbering fix</td><td>Medium: restores trust in summaries</td><td>Low</td></tr><tr><th scope="row">04</th><td>Context labels on mixed Explore collections</td><td>Medium: sets a better frame earlier</td><td>Medium: touches a high-traffic surface</td></tr></tbody></table></div>
+<p>Priority 01 comes first because it sits in the core comparison, addresses the most common misreading, and is a small, contained change that is easy to test on its own.</p>
+</section>
+
+<section class="study-section" id="metrics">
+<h2>Measuring success</h2>
+<p class="section-deck">Measure understanding. Protect conversion.</p>
+<div class="study-cards">
+<article><h3>Primary outcome</h3><p><strong>Comparison comprehension:</strong> share of users who answer a one-question in-app check correctly after a cross-asset compare (“Which fund depends on metal prices?”).</p></article>
+<article><h3>Long-term signal</h3><p><strong>SIP persistence:</strong> share of SIPs started after a cross-asset compare still active after 6 months, the outcome that matters most to both users and Groww.</p></article>
+<article><h3>Engagement</h3><p><strong>Context use:</strong> expansion of “What drives returns” and taps on “Compare with similar funds”.</p></article>
+</div>
+<div class="table-wrap"><table><caption>Guardrails</caption><thead><tr><th>Guardrail</th><th>What it protects against</th></tr></thead><tbody><tr><th scope="row">SIP initiation rate after compare</th><td>The change causing an unexpected drop in conversions.</td></tr><tr><th scope="row">Time from compare to decision</th><td>Adding needless reading time to the flow.</td></tr><tr><th scope="row">Compare abandonment</th><td>Context that confuses rather than clarifies.</td></tr></tbody></table></div>
+<p><strong>Rollout:</strong> A/B test on cross-asset comparisons only, a small slice of all comparisons, so any downside is contained. Ship if comprehension rises and SIP initiation holds within an agreed margin.</p>
+</section>
+
+<section class="study-section" id="tradeoffs">
+<h2>Risks &amp; trade-offs</h2>
+<p class="section-deck">Explanation has to stay neutral.</p>
+<div class="study-cards">
+<article><h3>Regulation</h3><p>Copy must describe exposure, not suitability. Text should come from scheme documents and SEBI categories, and be reviewed by compliance.</p></article>
+<article><h3>Conflict of interest</h3><p>Groww runs its own fund house, so the explanation must be generated the same way for every fund house's funds, with no exceptions.</p></article>
+<article><h3>Friction</h3><p>Any extra content on the path to a SIP can lower conversion. That is why it appears only for cross-asset comparisons and is never blocking.</p></article>
+<article><h3>Oversimplification</h3><p>One line cannot capture a fund's full risk. The row is a starting point and links to the scheme's details.</p></article>
+</div>
+</section>
+
+<section class="study-section" id="reflection">
+<h2>Takeaways</h2>
+<p class="section-deck">Good data still needs a frame.</p>
+<ul>
+<li>A platform can show every number correctly and still mislead, if the layout implies the numbers are comparable.</li>
+<li>The fix for a misleading comparison is rarely a warning. It is context placed exactly where the misleading number is.</li>
+<li>In regulated products, the most useful design rule can be what the product must <em>not</em> say. Here, explaining instead of recommending keeps the feature both helpful and compliant.</li>
+<li>Look upstream: the frame for a decision is often set one or two screens before the decision itself.</li>
+</ul>
+<details class="evidence-details"><summary>Sources &amp; disclosure <span aria-hidden="true">+</span></summary><p>Screenshots are my own, taken in the Groww app in November 2026 (fund NAVs dated 4 November 2026); fund figures were correct as displayed then and will change. Bank details are blurred. The concept mockup and diagrams are original. This is an independent analysis with no affiliation to Groww, and nothing on this page is investment advice.</p></details>
+</section>
+</div>
+</div>
+<section class="study-next"><h2>Myntra, Building Smarter Sourcing Intelligence</h2><span class="pill-magnetic-zone"><a class="button button-outline pill-action hero-sun-action" href="myntra.html"><span class="magnetic-label">View case study</span><span class="hero-sun-fill" aria-hidden="true"><span class="magnetic-label">View case study</span></span></a></span></section>
+</div>
+<section class="contact-section"><div class="container"><h2>Interested in the decisions<br>behind the work?</h2><div class="contact-bottom"><p>I’d welcome a conversation about product opportunities in enterprise technology, fintech and AI.</p><div class="contact-actions"><span class="contact-magnetic-zone pill-magnetic-zone"><a class="contact-pill hero-sun-action pill-action" href="mailto:jay.chaudhary2000@gmail.com?subject=Product%20opportunity%20%E2%80%94%20Jay%20Chaudhary"><span class="magnetic-label">Email me</span><span class="hero-sun-fill" aria-hidden="true"><span class="magnetic-label">Email me</span></span></a></span><span class="contact-magnetic-zone pill-magnetic-zone"><a class="contact-pill hero-sun-action pill-action" href="https://www.linkedin.com/in/jay-chaudhary/" target="_blank" rel="noopener noreferrer"><span class="magnetic-label">LinkedIn</span><span class="hero-sun-fill" aria-hidden="true"><span class="magnetic-label">LinkedIn</span></span></a></span><span class="contact-magnetic-zone pill-magnetic-zone"><a class="contact-pill hero-sun-action pill-action" href="https://github.com/JayC09" target="_blank" rel="noopener noreferrer"><span class="magnetic-label">GitHub</span><span class="hero-sun-fill" aria-hidden="true"><span class="magnetic-label">GitHub</span></span></a></span><span class="contact-magnetic-zone pill-magnetic-zone"><a class="contact-pill hero-sun-action pill-action" href="../resume.html"><span class="magnetic-label">Resume</span><span class="hero-sun-fill" aria-hidden="true"><span class="magnetic-label">Resume</span></span></a></span></div></div></div></section>
+</main>
+<footer class="contact-footer"><div class="container footer-inner"><p>© <span id="year">2026</span> Jay Chaudhary</p><a href="#main">Back to top</a><a href="../index.html#teardowns">All teardowns</a></div></footer>
+</body>
+</html>
